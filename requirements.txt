@@ -1,0 +1,4 @@
+Flask
+gunicorn
+mangum
+flask-mail   # if you need email

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Edit Investor</h2>
+    <form method="post">
+        <div class="mb-3">
+            <label class="form-label">Investor Name</label>
+            <input type="text" name="name" value="{{ investor['name'] }}" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Update</button>
+        <a href="/investors" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

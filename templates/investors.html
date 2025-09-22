@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Investors</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Roboto:wght@400;500&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1212ab 0%, #6a6aff 100%);
+            font-family: 'Roboto', Arial, sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .bubble { position: absolute; border-radius: 50%; opacity: 0.18; z-index: 0; animation: float 6s infinite ease-in-out; }
+        .bubble.b1 { width: 80px; height: 80px; background: #1212ab; top: -40px; left: -40px; animation-delay: 0s; }
+        .bubble.b2 { width: 50px; height: 50px; background: #6a6aff; bottom: -25px; right: -25px; animation-delay: 2s; }
+        .bubble.b3 { width: 30px; height: 30px; background: #1212ab; top: 30px; right: -15px; animation-delay: 1s; }
+        @keyframes float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-20px) scale(1.08); } }
+
+        /* Header section */
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 2rem auto 1.5rem auto;
+            padding: 0 2rem;
+        }
+        .app-title {
+            font-family: 'Montserrat', Arial, sans-serif;
+            font-size: 3.2rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: linear-gradient(90deg, #1212ab 0%, #6a6aff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-fill-color: transparent;
+            animation: textPop 1.2s cubic-bezier(.68,-0.55,.27,1.55);
+            text-shadow: 0 4px 24px rgba(18,18,171,0.18), 0 1px 0 #fff;
+        }
+        @keyframes textPop { 0% { letter-spacing: 12px; opacity: 0; } 60% { letter-spacing: 3px; opacity: 1; } 100% { letter-spacing: 3px; opacity: 1; } }
+
+        .header-buttons {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+        .summary-btn, .profile-btn {
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 0.4rem 0.8rem;
+            border-radius: 0.7rem;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+        }
+        .summary-btn { background: linear-gradient(90deg, #1212ab 0%, #6a6aff 100%); }
+        .summary-btn:hover { background: linear-gradient(90deg, #6a6aff 0%, #1212ab 100%); }
+
+        .profile-btn { background: linear-gradient(90deg, #00c6ff, #0072ff); }
+        .profile-btn:hover { opacity: 0.9; }
+
+        .dropdown-menu-end { right: 0; left: auto; }
+
+        .investors-box {
+            max-width: 500px;
+            margin: 0 auto 5rem auto;
+            background: #fff;
+            border-radius: 1rem;
+            box-shadow: 0 8px 32px rgba(18,18,171,0.15);
+            padding: 2.5rem 2rem 2rem 2rem;
+            position: relative;
+            animation: fadeInUp 1s cubic-bezier(.68,-0.55,.27,1.55);
+            z-index: 1;
+        }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(40px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .investors-title { font-weight: 700; font-size: 1.5rem; margin-bottom: 1.5rem; color: #1212ab; letter-spacing: 1px; text-align: center; }
+        .investor-list { list-style: none; padding: 0; margin: 0 0 1.5rem 0; }
+        .investor-card { background: #f5f7ff; border-radius: 0.8rem; box-shadow: 0 2px 8px rgba(18,18,171,0.08); padding: 1.2rem 1rem; margin-bottom: 1.2rem; display: flex; align-items: center; justify-content: space-between; }
+        .investor-name { font-size: 1.15rem; font-weight: 600; color: #1212ab; font-family: 'Montserrat', Arial, sans-serif; letter-spacing: 1px; }
+        .btn-group { display: flex; gap: 0.5rem; }
+        .btn-success, .btn-warning, .btn-danger { border: none; }
+        .add-btn { width: 100%; border-radius: 0.7rem; font-size: 1.1rem; font-weight: 600; background: linear-gradient(90deg, #1212ab 0%, #6a6aff 100%); color: #fff; border: none; margin-top: 1rem; margin-bottom: 0.5rem; }
+        .add-btn:hover { background: linear-gradient(90deg, #6a6aff 0%, #1212ab 100%); transform: scale(1.03); }
+        .motivation { font-family: 'Pacifico', cursive; font-size: 1.25rem; color: #1212ab; text-align: center; margin-top: 2.2rem; margin-bottom: 0.2rem; letter-spacing: 1px; background: linear-gradient(90deg, #1212ab 0%, #6a6aff 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-fill-color: transparent; text-shadow: 0 2px 12px #6a6aff44; }
+    </style>
+</head>
+<body>
+    <div class="bubble b1"></div>
+    <div class="bubble b2"></div>
+    <div class="bubble b3"></div>
+
+    <!-- Header: Title + Buttons -->
+    <div class="header-top">
+        <div class="app-title">Investment Tracker</div>
+        <div class="header-buttons">
+            <a href="/summary" class="btn summary-btn">📊 Summary</a>
+            <div class="dropdown">
+                <button class="btn profile-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    👤 {{ session['user_name'] }}
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="/settings">Settings</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item" href="/logout">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Investors List -->
+    <div class="investors-box position-relative">
+        <div class="investors-title">All Investors</div>
+        <ul class="investor-list">
+            {% for investor in investors %}
+                <li class="investor-card">
+                    <span class="investor-name">{{ investor['name'] }}</span>
+                    <div class="btn-group">
+                        <a href="/investor/{{ investor['id'] }}/transactions" class="btn btn-success btn-sm">View</a>
+                        <a href="/investor/{{ investor['id'] }}/edit" class="btn btn-warning btn-sm">Edit</a>
+                        <form action="/investor/{{ investor['id'] }}/delete" method="POST" style="display:inline;">
+                            <button type="submit" class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Are you sure you want to delete this investor?');">
+                                Delete
+                            </button>
+                        </form>
+                    </div>
+                </li>
+            {% else %}
+                <li class="investor-card text-center">No investors yet.</li>
+            {% endfor %}
+        </ul>
+        <a href="/investor/add" class="btn add-btn">+ Add Investor</a>
+        <div class="motivation">Know Your Money, Own Your Future.</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

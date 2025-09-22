@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(135deg, #1212ab 0%, #6a6aff 100%);
+        min-height: 100vh;
+        font-family: 'Roboto', sans-serif;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    .bubble {
+        position: absolute;
+        border-radius: 50%;
+        opacity: 0.18;
+        z-index: 0;
+        animation: float 6s infinite ease-in-out;
+    }
+    .bubble.b1 { width: 80px; height: 80px; background: #1212ab; top: -40px; left: -40px; animation-delay: 0s; }
+    .bubble.b2 { width: 50px; height: 50px; background: #6a6aff; bottom: -25px; right: -25px; animation-delay: 2s; }
+    .bubble.b3 { width: 30px; height: 30px; background: #1212ab; top: 30px; right: -15px; animation-delay: 1s; }
+    @keyframes float { 0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-20px) scale(1.08);} }
+
+    .settings-box {
+        max-width: 500px;
+        margin: 5rem auto;
+        background: #fff;
+        border-radius: 1rem;
+        box-shadow: 0 8px 32px rgba(18,18,171,0.15);
+        padding: 2.5rem 2rem;
+        position: relative;
+        z-index: 1;
+        animation: fadeInUp 1s cubic-bezier(.68,-0.55,.27,1.55);
+    }
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(40px) scale(0.96); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .settings-title {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 2rem;
+        font-weight: 900;
+        color: #1212ab;
+        margin-bottom: 1.5rem;
+        text-align: center;
+    }
+
+    .form-label { font-weight: 500; color: #1212ab; }
+    .form-control { border-radius: 0.7rem; }
+    .btn-primary {
+        border-radius: 0.7rem;
+        background: linear-gradient(90deg, #1212ab 0%, #6a6aff 100%);
+        border: none;
+    }
+    .btn-primary:hover {
+        background: linear-gradient(90deg, #6a6aff 0%, #1212ab 100%);
+    }
+    .btn-secondary { border-radius: 0.7rem; }
+
+    .profile-icon {
+        position: absolute;
+        top: 70px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: #1212ab;
+        box-shadow: 0 4px 16px rgba(18,18,171,0.2);
+        cursor: pointer;
+    }
+
+    .delete-account {
+        position: absolute;
+        down: 70px;
+        right: 30px;
+    }
+</style>
+
+<div class="bubble b1"></div>
+<div class="bubble b2"></div>
+<div class="bubble b3"></div>
+
+<div class="profile-icon" title="{{ session['user_name'] }}">
+    {{ session['user_name'][0]|upper }}
+</div>
+
+<!-- Delete Account Button -->
+<div class="delete-account">
+    <form action="/delete_account" method="POST" onsubmit="return promptDelete();">
+        <button type="submit" class="btn btn-danger">Delete Account</button>
+    </form>
+</div>
+
+<div class="settings-box">
+    <div class="settings-title">Account Settings</div>
+
+    <form method="POST">
+        <div class="mb-3">
+            <label for="name" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="name" name="name" value="{{ user['name'] }}" required>
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" class="form-control" id="email" name="email" value="{{ user['email'] }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Password</label><br>
+            <button type="button" class="btn btn-outline-primary" onclick="changePassword()">Change Password</button>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <button type="submit" class="btn btn-primary">Update Account</button>
+            <a href="/investors" class="btn btn-secondary">← Back to Investors</a>
+        </div>
+    </form>
+</div>
+
+<script>
+function changePassword() {
+    let oldPass = prompt("Enter your current password:");
+    if(!oldPass) return;
+
+    let newPass = prompt("Enter your new password:");
+    if(!newPass) return;
+
+    let confirmPass = prompt("Confirm your new password:");
+    if(newPass !== confirmPass) {
+        alert("Passwords do not match!");
+        return;
+    }
+
+    fetch("/change_password", {
+        method: "POST",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({old_password: oldPass, new_password: newPass})
+    })
+    .then(res => res.json())
+    .then(data => alert(data.message))
+    .catch(err => console.error(err));
+}
+
+function promptDelete() {
+    let password = prompt("Enter your password to confirm account deletion:");
+    if(!password) return false;
+
+    // Add a hidden input with password to send to Flask
+    const form = event.target;
+    let input = document.createElement("input");
+    input.type = "hidden";
+    input.name = "password";
+    input.value = password;
+    form.appendChild(input);
+
+    return true;
+}
+</script>
+
+{% endblock %}

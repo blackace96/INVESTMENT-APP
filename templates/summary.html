@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">📊 All Investors Summary</h1>
+
+<table class="table table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Investor</th>
+            <th>Total Capital</th>
+            <th>Total Profit</th>
+            <th>Total Withdrawals</th>
+            <th>Balance</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in summary %}
+        <tr>
+            <td>{{ row['name'] }}</td>
+            <td>{{ row['firm'] }}</td>
+            <td><span class="badge bg-primary">{{ row['total_capital'] }}</span></td>
+            <td><span class="badge bg-success">{{ row['total_profit'] }}</span></td>
+            <td><span class="badge bg-danger">{{ row['total_withdrawal'] }}</span></td>
+            <td><strong>{{ row['balance'] }}</strong></td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div style="text-align: right; margin-top: 20px;">
+    <form method="post" action="/summary/clear" 
+          onsubmit="return confirm('Are you sure you want to clear ALL transactions for ALL investors? This cannot be undone.');">
+        <button type="submit" style="background-color: red; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
+            Clear Summary
+        </button>
+    </form>
+</div>
+
+
+<a href="/investors" class="btn btn-secondary mt-3">← Back to Investors</a>
+{% endblock %}
